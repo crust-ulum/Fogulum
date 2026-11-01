@@ -7,10 +7,11 @@
 
 st = "font-family:\"Consolas\",monospace;color:white;background-color:black;border:none;outline:white solid 1px"
 document.body.setAttribute("style","background-color:black")
+$$ = (x) => document.getElementById(x)
 
 e = document.createElement("div")
 e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;font-size:30px")
-e.textContent = "Fogulum 1.(3 1/2).(5 1/2)[qurt(.)]4[qurt(.)]4[qurt(.)]4[qurt(.)]4"
+e.innerHTML = "Fogulum 1.4"
 
 document.body.appendChild(e)
 
@@ -25,7 +26,7 @@ e.setAttribute("type","file")
 e.setAttribute("multiple","")
 e.setAttribute("id","upload")
 e.oninput = processImages
-document.getElementById("s_upload").appendChild(e)
+$$("s_upload").appendChild(e)
 
 e = document.createElement("label")
 e.textContent = "import project"
@@ -37,7 +38,7 @@ e.setAttribute("style","display:none")
 e.setAttribute("type","file")
 e.setAttribute("id","import")
 e.oninput = importProject
-document.getElementById("s_import").appendChild(e)
+$$("s_import").appendChild(e)
 
 document.body.appendChild(document.createElement("br"))
 
@@ -78,18 +79,40 @@ e = document.createElement("div")
 e.setAttribute("id","eff")
 document.body.appendChild(e)
 
+
+e = document.createElement("textarea")
+e.setAttribute("style","width:100%;height:25px;"+st)
+e.value = "o = 0 // initcode"
+e.setAttribute("id","initcode")
+document.body.appendChild(document.createElement("br"))
+document.body.appendChild(e)
+e = document.createElement("textarea")
+e.setAttribute("style","width:100%;height:25px;"+st)
+e.value = "o++; return o <= 1 // repeatcode"
+e.setAttribute("id","repeatcode")
+document.body.appendChild(e)
+document.body.appendChild(document.createElement("br"))
+e = document.createElement("textarea")
+e.setAttribute("style","width:100%;height:25px;"+st)
+e.value = "// exitcode"
+e.setAttribute("id","exitcode")
+document.body.appendChild(e)
 document.body.appendChild(document.createElement("br"))
 
+
+document.body.appendChild(document.createElement("br"))
 e = document.createElement("textarea")
 e.setAttribute("style","width:100%;height:25px;"+st)
 e.value = "// beforecode"
 e.setAttribute("id","beforecode")
 document.body.appendChild(e)
+document.body.appendChild(document.createElement("br"))
 e = document.createElement("textarea")
 e.setAttribute("style","width:100%;height:200px;"+st)
 e.value = "return [127,0,255,255]"
 e.setAttribute("id","code")
 document.body.appendChild(e)
+document.body.appendChild(document.createElement("br"))
 e = document.createElement("textarea")
 e.setAttribute("style","width:100%;height:25px;"+st)
 e.value = "// aftercode"
@@ -191,11 +214,21 @@ PLEASE NOTE: f and ff are core parts of the engine, so dont declare any variable
 <i>rig&gt;</i> - shift the effect one place to the right.
 <i>:nam</i> - opens a window to rename the selected effect.
 
-the the two thin blocks and the large middle block is as follows:
-the <i>"beforecode"</i> executes ONCE before (1) the image is processed into pixels and (2) the computation of each pixel is executed.
+there are SIX blocks that describe an effect. from top to bottom:
+the <i>"initcode"</i> executes ONCE before anything starts.
+the <i>"repeatcode"</i> returns a boolean to tell if to repeat or not.
+the <i>"exitcode"</i> executes ONCE after the repeatcode has told the computer to stop repeating.
+in a repeat:
+the <i>"beforecode"</i> executes before (1) the image is processed into pixels and (2) the computation of each pixel is executed.
 the <i>"code"</i> executes for each pixel, returning a [<font color="#f00">R</font>,<font color="#0f0">G</font>,<font color="#00f">B</font>,A] format.
-the <i>"aftercode"</i> executes ONCE after the computation of each pixel is executed.
+the <i>"aftercode"</i> executes after the computation of each pixel is executed and before the canvas is processed back into pixels.
+
 all pieces of code can use <font color="#ff8">w</font>, <font color="#8ff">h</font> and <font color="#f80">t</font>, but only <font color="#ff0">x</font>, <font color="#0ff">y</font>, and <font color="#f0f">c</font> can be used by the central code.
+here is the order of execution:
+[initcode] [repeatcode] => yes => [beforecode] [code: for every pixel] [aftercode] => [repeatcode]
+<font color="#000">............</font>||
+<font color="#000">............</font>no => stop loop => [exitcode] => next effect
+
 the two numbers right below the effect code indicate the resolution of the render, width x height.
 
 <i>render</i> - renders the final image from the initial image using the effects.
@@ -268,8 +301,8 @@ function rcanvas() {
     ff.clearRect(0,0,1,1)
 }
 function processImages() {
-    document.getElementById("images").textContent = ""
-    ss = document.getElementById("upload").files
+    $$("images").textContent = ""
+    ss = $$("upload").files
     for (let s of ss) if (!s) return
     let imagesname = []
     for (let s of ss) imagesname.push(s.name)
@@ -282,7 +315,7 @@ function processImages() {
             im.src = event.target.result
             im.onload = () => {
                 f.width = im.width; f.height = im.height
-                document.getElementById("images").textContent += `(${si}) ${imagesname[si]}: ${f.width}x${f.height}\n`
+                $$("images").textContent += `(${si}) ${imagesname[si]}: ${f.width}x${f.height}\n`
                 imgsdata.push({w:im.width,h:im.height,s:im.src,n:imagesname[si]})
                 ff.clearRect(0,0,f.width,f.height)
                 ff.drawImage(im,0,0)
@@ -302,72 +335,73 @@ function ecanvas(w,h) {
     ff.clearRect(0,0,f.width,f.height)
     ff.drawImage(ik,0,0,ik.width,ik.height,0,0,f.width,f.height)
 }
+function handleError(E) {
+    setStatus(E); rcanvas()
+}
 function render() {
+    ssaveEff()
     setStatus("rendering")
     let tt = Date.now()
     ff.clearRect(0,0,f.width,f.height)
-    ecanvas(Number(document.getElementById("width").value),
-            Number(document.getElementById("height").value))
+    try { ecanvas(Number($$("width").value),Number($$("height").value)) } catch (error) { setStatus(`invalid dimensions`); rcanvas(); return }
     X = ff.getImageData(0,0,f.width,f.height)
     let w = f.width
     let h = f.height
     for (let ii = 0; ii < effs.length; ii++) {
         if (effs[ii].d == true) continue
-        let F = null; let BC = null; let AC = null
+        let IC = null; let RC = null; let EC = null; let BC = null; let AC = null; let C = null
         try {
-            BC = new Function("t","w","h",ii==selectedEff?document.getElementById("beforecode").value:effs[ii].bc)
-            AC = new Function("t","w","h",ii==selectedEff?document.getElementById("aftercode").value:effs[ii].ac)
-            F = new Function("x","y","t","c","w","h",ii==selectedEff?document.getElementById("code").value:effs[ii].c) }
- 	catch (error) {
-            setStatus(`there was an error parsing effect #${ii+1}:\n${error.stack}`)
-            rcanvas()
-            return 
-        }
-        try { BC(tt,w,h) } catch (error) {
-            setStatus(`there was an error rendering:\n${error.stack}`)
-            rcanvas()
-            return 
-	}
-        X = ff.getImageData(0,0,f.width,f.height)
-        let nd = []
-        for (let i = 0; i < w * h; i++) { try {
-            let x = i % w
-            let y = Math.floor(i/w)
-            let c = [X.data[i*4],X.data[i*4+1],X.data[i*4+2],X.data[i*4+3]]
-            c = F(x,y,tt,c,w,h)
-            if (typeof c == 'number') {
-                c = [(c>>16)&255,(c>>8)&255,c&255,255]
-            }
-            nd[i*4] = c[0]
-            nd[i*4+1] = c[1]
-            nd[i*4+2] = c[2]
-            nd[i*4+3] = c[3]
+            IC = new Function("t","w","h",effs[ii].ic)
+            RC = new Function("t","w","h",effs[ii].rc)
+            EC = new Function("t","w","h",effs[ii].ec)
+            BC = new Function("t","w","h",effs[ii].bc)
+            AC = new Function("t","w","h",effs[ii].ac)
+            C = new Function("x","y","t","c","w","h",effs[ii].c)
         } catch (error) {
-            setStatus(`there was an error rendering:\n${error.stack}`)
-            rcanvas()
-            return 
-        } }
-        for (let k = 0; k < nd.length; k++) {
-            X.data[k] = nd[k]
+            handleError(`there was an error parsing at effect #${ii+1}:\n${error.stack}`); rcanvas(); return
         }
-        ff.putImageData(X,0,0)
-        try { AC(tt,w,h) } catch (error) {
-            setStatus(`there was an error rendering:\n${error.stack}`)
-            rcanvas()
-            return 
-		} 
+        try { IC(tt,w,h) } catch (error) { setStatus(`there was an error at the initcode:\n${error.stack}`); rcanvas(); return }
+        let repeating = true
+        while (repeating) {
+            try { repeating = RC(tt,w,h) } catch (error) { setStatus(`there was an error at the repeatcode:\n${error.stack}`); rcanvas(); return }
+            if (repeating) {} else { break }
+            try { BC(tt,w,h) } catch (error) { setStatus(`there was an error at the beforecode:\n${error.stack}`); rcanvas(); return }
+            X = ff.getImageData(0,0,f.width,f.height)
+            let nd = []
+            try {
+                for (let i = 0; i < w * h; i++) {
+                    let x = i % w
+                    let y = Math.floor(i/w)
+                    let c = C(x,y,tt,[X.data[i*4],X.data[i*4+1],X.data[i*4+2],X.data[i*4+3]],w,h)
+                    if (typeof c == 'number') { c = [(c>>16)&255,(c>>8)&255,c&255,255] }
+                    if (c.length == 3) { c.push(255) }
+                    nd[i*4] = c[0]
+                    nd[i*4+1] = c[1]
+                    nd[i*4+2] = c[2]
+                    nd[i*4+3] = c[3]
+                }
+            } catch (error) {
+                setStatus(`there was an error at the code:\n${error.stack}`); rcanvas(); return
+            }
+            for (let k = 0; k < nd.length; k++) {
+                X.data[k] = nd[k]
+            }
+            ff.putImageData(X,0,0)
+            try { AC(tt,w,h) } catch (error) { setStatus(`there was an error at the aftercode:\n${error.stack}`); rcanvas(); return }
+        }
+        try { EC(tt,w,h) } catch (error) { setStatus(`there was an error at the exitcode:\n${error.stack}`); rcanvas(); return }
     }
     if (constructinggif) {
-        setStatus(`rendered frame ${V} of ${document.getElementById("gif_frames").value} (${(V/Number(document.getElementById("gif_frames").value)*100).toFixed(2)}) in ${(Date.now()-tt)/1000}s`)
+        setStatus(`rendered frame ${V} of ${$$("gif_frames").value} (${(V/Number($$("gif_frames").value)*100).toFixed(2)}) in ${(Date.now()-tt)/1000}s`)
         GIF.addFrame(ff, false); V++
-        if (V > Number(document.getElementById("gif_frames").value)) {
+        if (V > Number($$("gif_frames").value)) {
             constructinggif = false; V = 1; autoRender(false)
             let dwln = prompt("gif name:","fogulum_gif")
             if (dwln == null) { return } else { gifExportStop() }
             GIF.finish()
             vg = GIF
             GIF.download(dwln)
-            document.getElementById("gifexportdo").textContent = "export as gif"
+            $$("gifexportdo").textContent = "export as gif"
             setStatus("downloaded rendered gif")
         }
     } else {
@@ -394,16 +428,19 @@ function downloadImage() {
     setStatus("downloaded")
 }
 selectedEff = 0
-effs = [{t: "#", bc: "// beforecode", c: "return [127,0,255,255]", ac: "// aftercode", d: false}]
+effs = [{t: "#", bc: "// beforecode", c: "return [127,0,255,255]", ac: "// aftercode", ic: "o = 0 // initcode", rc: "o++; return o <= 1 // repeatcode", ec: "// exitcode", d: false}]
 function ssaveEff() {
     if (effs.length == 0) return
-    effs[selectedEff].bc = document.getElementById("beforecode").value||"// beforecode"
-    effs[selectedEff].c = document.getElementById("code").value
-    effs[selectedEff].ac = document.getElementById("aftercode").value||"// aftercode"
+    effs[selectedEff].ic = $$("initcode").value == undefined   ? "o = 0 // initcode"                : $$("initcode").value
+    effs[selectedEff].rc = $$("repeatcode").value == undefined ? "o++; return o <= 1 // repeatcode" : $$("repeatcode").value
+    effs[selectedEff].ec = $$("exitcode").value == undefined   ? "// exitcode"                      : $$("exitcode").value
+    effs[selectedEff].bc = $$("beforecode").value == undefined ? "// beforecode"                    : $$("beforecode").value
+    effs[selectedEff].c  = $$("code").value == undefined       ? "return c"                         : $$("code").value
+    effs[selectedEff].ac = $$("aftercode").value == undefined  ? "// aftercode"                     : $$("aftercode").value
 }
 function manageEff(u) {
     ssaveEff()
-    if (u == 1) addEff("#",["","return c",""],false)
+    if (u == 1) addEff("#",["","return c","","o = 0","o++; return o <= 1",""],false)
     else if (u == 2) subEff()
     else if (u == 3) dupEff()
     else if (u == 4) disEff()
@@ -412,15 +449,16 @@ function manageEff(u) {
     else if (u == 7) namEff()
 }
 function addEff(title,code,disabled) {
+    let neff = {t: title, bc: code[0], c: code[1], ac: code[2], ic: code[3], rc: code[4], ec: code[5], d: disabled}
     if (effs.length == 0) {
-        effs = [{t: title, bc: code[0], c: code[1], ac: code[2], d: disabled}]
+        effs = [neff]
         selEff(0,false)
     } else {
         let neffs = []
         for (let i = 0; i < effs.length; i++) {
             neffs.push(effs[i])
             if (i == selectedEff) {
-                neffs.push({t: title, bc: code[0], c: code[1], ac: code[2], d: disabled})
+                neffs.push(neff)
             }
         }
         effs = neffs
@@ -436,9 +474,12 @@ function subEff() {
             neffs.push(effs[i])
         }
     }
-    document.getElementById("beforecode").value = effs[selectedEff].bc
-    document.getElementById("code").value = effs[selectedEff].c
-    document.getElementById("aftercode").value = effs[selectedEff].ac
+    $$("initcode").value = effs[selectedEff].ic
+    $$("repeatcode").value = effs[selectedEff].rc
+    $$("exitcode").value = effs[selectedEff].ec
+    $$("beforecode").value = effs[selectedEff].bc
+    $$("code").value = effs[selectedEff].c
+    $$("aftercode").value = effs[selectedEff].ac
     effs = neffs
     selEff(Math.max(0,selectedEff-1),false)
     updEff()
@@ -487,18 +528,24 @@ function namEff() {
 function selEff(u,set) {
     if (effs.length == 0) return
     if (set) {
-        effs[selectedEff].bc = document.getElementById("beforecode").value
-        effs[selectedEff].c = document.getElementById("code").value
-        effs[selectedEff].ac = document.getElementById("aftercode").value
+        effs[selectedEff].ic = $$("initcode").value
+        effs[selectedEff].rc = $$("repeatcode").value
+        effs[selectedEff].ec = $$("exitcode").value
+        effs[selectedEff].bc = $$("beforecode").value
+        effs[selectedEff].c = $$("code").value
+        effs[selectedEff].ac = $$("aftercode").value
     }
     selectedEff = u
-    document.getElementById("beforecode").value = effs[u].bc
-    document.getElementById("code").value = effs[u].c
-    document.getElementById("aftercode").value = effs[u].ac
+    $$("initcode").value = effs[u].ic
+    $$("repeatcode").value = effs[u].rc
+    $$("exitcode").value = effs[u].ec
+    $$("beforecode").value = effs[u].bc
+    $$("code").value = effs[u].c
+    $$("aftercode").value = effs[u].ac
     updEff()
 }
 function updEff() {
-    let eff = document.getElementById("eff")
+    let eff = $$("eff")
     eff.innerHTML = ""
     for (let i = 0; i < effs.length; i++) {
         let e = document.createElement("button")
@@ -514,16 +561,16 @@ function updEff() {
 }
 updEff()
 function setStatus(u) {
-    document.getElementById("welcome").innerHTML = ""
-    document.getElementById("status").textContent = u
+    $$("welcome").innerHTML = ""
+    $$("status").textContent = u
 }
 autoRendering = false
 function autoRender(x) {
     if (x != undefined) { autoRendering = x } else { autoRendering = !autoRendering }
     if (autoRendering) {
-        document.getElementById("autorender").setAttribute("style","font-family:\"Consolas\",monospace;color:black;background-color:white;border:none;outline:white solid 1px")
+        $$("autorender").setAttribute("style","font-family:\"Consolas\",monospace;color:black;background-color:white;border:none;outline:white solid 1px")
     } else {
-        document.getElementById("autorender").setAttribute("style",st)
+        $$("autorender").setAttribute("style",st)
     }
 }
 setInterval(()=>{
@@ -535,18 +582,28 @@ function saveSession() {
     ssaveEff()
     localStorage.setItem("images",JSON.stringify(imgsdata))
     localStorage.setItem("effects",JSON.stringify(effs))
-    localStorage.setItem("resolution",`[${document.getElementById("width").value},${document.getElementById("height").value}]`)
+    localStorage.setItem("resolution",`[${$$("width").value},${$$("height").value}]`)
     setStatus("session saved")
 }
 function loadSession() {
     if (localStorage["effects"] == undefined || localStorage["resolution"] == undefined || localStorage["images"] == undefined) return
+    selectedEff = 0
     effs = JSON.parse(localStorage["effects"])
+    for (let effs_ = 0; effs_ < effs.length; effs_++) {
+        if (effs[effs_].ic == undefined) effs[effs_].ic = "o = 0 // initcode"
+        if (effs[effs_].rc == undefined) effs[effs_].rc = "o++; return o <= 1 // repeatcode"
+        if (effs[effs_].ec == undefined) effs[effs_].ec = "// exitcode"
+        if (effs[effs_].bc == undefined) effs[effs_].bc = "// beforecode"
+        if (effs[effs_].c  == undefined) effs[effs_].c = "return c"
+        if (effs[effs_].ac == undefined) effs[effs_].ac = "// aftercode"
+        if (effs[effs_].t  == undefined) effs[effs_].t = "#"
+    }
     let resol = JSON.parse(localStorage["resolution"])
-    document.getElementById("width").value = resol[0] + ""
-    document.getElementById("height").value = resol[1] + ""
+    $$("width").value = resol[0] + ""
+    $$("height").value = resol[1] + ""
     imgsdata = JSON.parse(localStorage["images"])
     imgs = []
-    document.getElementById("images").textContent = ""
+    $$("images").textContent = ""
     for (let si = 0; si < imgsdata.length; si++) {
         let imgsdata_ = imgsdata[si]
     	let ik = new Image(imgsdata_.w,imgsdata_.h)
@@ -558,12 +615,15 @@ function loadSession() {
             let imgs_ = ff.getImageData(0,0,f.width,f.height)
             rcanvas()
             imgs.push(imgs_)
-            document.getElementById("images").textContent += `(${si}) ${imgsdata_.n}: ${imgsdata_.w}x${imgsdata_.h}\n`
+            $$("images").textContent += `(${si}) ${imgsdata_.n}: ${imgsdata_.w}x${imgsdata_.h}\n`
         })
     }
-    document.getElementById("beforecode").value = effs[0].bc||"// beforecode"
-    document.getElementById("code").value = effs[0].c
-    document.getElementById("aftercode").value = effs[0].ac||"// aftercode"
+    $$("initcode").value = effs[0].ic
+    $$("repeatcode").value = effs[0].rc
+    $$("exitcode").value = effs[0].ec
+    $$("beforecode").value = effs[0].bc
+    $$("code").value = effs[0].c
+    $$("aftercode").value = effs[0].ac
     updEff()
 }
 loadSession()
@@ -571,7 +631,7 @@ function exportProject() {
     ssaveEff()
     let dwln = prompt("project name:","fogulum_project")
     if (dwln == null) { return } else { dwln += ".txt" }
-    let project = {images:JSON.stringify(imgsdata),effects:JSON.stringify(effs),resolution:`[${document.getElementById("width").value},${document.getElementById("height").value}]`}
+    let project = {images:JSON.stringify(imgsdata),effects:JSON.stringify(effs),resolution:`[${$$("width").value},${$$("height").value}]`}
     project = JSON.stringify(project)
     let dwl = document.createElement("a")
     dwl.setAttribute("download",dwln+".txt")
@@ -580,7 +640,7 @@ function exportProject() {
     setStatus("exported project")
 }
 function importProject() {
-    let project = document.getElementById("import").files[0]
+    let project = $$("import").files[0]
     rdr = new FileReader()
     rdr.onload = (event) => {
         project = JSON.parse(event.target.result)
@@ -596,24 +656,24 @@ function importProject() {
 function clearImages() {
     imgs = []
     imgsdata = []
-    document.getElementById("images").textContent = ""
+    $$("images").textContent = ""
 }
 giftoggled = false
 constructinggif = false
 function gifExportToggle() {
     giftoggled = !giftoggled
     if (giftoggled) {
-        document.getElementById("gifexport").setAttribute("style","font-family:\"Consolas\",monospace;color:black;background-color:white;border:none;outline:white solid 1px")
-        document.getElementById("gifexportdo").setAttribute("style",st)
-        document.getElementById("gif_frames").setAttribute("style",st+";width:80px")
-        document.getElementById("gif_fps").setAttribute("style",st+";width:80px")
-        document.getElementById("gif_quality").setAttribute("style",st+";width:80px")
+        $$("gifexport").setAttribute("style","font-family:\"Consolas\",monospace;color:black;background-color:white;border:none;outline:white solid 1px")
+        $$("gifexportdo").setAttribute("style",st)
+        $$("gif_frames").setAttribute("style",st+";width:80px")
+        $$("gif_fps").setAttribute("style",st+";width:80px")
+        $$("gif_quality").setAttribute("style",st+";width:80px")
     } else {
-        document.getElementById("gifexport").setAttribute("style",st)
-        document.getElementById("gifexportdo").setAttribute("style","display:none")
-        document.getElementById("gif_frames").setAttribute("style","display:none")
-        document.getElementById("gif_fps").setAttribute("style","display:none")
-        document.getElementById("gif_quality").setAttribute("style","display:none")
+        $$("gifexport").setAttribute("style",st)
+        $$("gifexportdo").setAttribute("style","display:none")
+        $$("gif_frames").setAttribute("style","display:none")
+        $$("gif_fps").setAttribute("style","display:none")
+        $$("gif_quality").setAttribute("style","display:none")
     }
 }
 function gifExportRun() {
@@ -621,11 +681,11 @@ function gifExportRun() {
         gifExportStop(); return
     }
     constructinggif = true
-    document.getElementById("gifexportdo").textContent = "stop exporting"
+    $$("gifexportdo").textContent = "stop exporting"
     GIF = new GIFEncoder()
-    GIF.setSize(Number(document.getElementById("width").value), Number(document.getElementById("height").value))
-    GIF.setDelay(1e3 / Number(document.getElementById("gif_fps").value))
-    GIF.setQuality(Number(document.getElementById("gif_quality").value))
+    GIF.setSize(Number($$("width").value), Number($$("height").value))
+    GIF.setDelay(1e3 / Number($$("gif_fps").value))
+    GIF.setQuality(Number($$("gif_quality").value))
     GIF.setRepeat(0)
     autoRender(true)
     GIF.start()
@@ -634,7 +694,7 @@ function gifExportStop() {
     GIF.finish()
     constructinggif = false; V = 1; autoRender(false)
     vg = GIF
-    document.getElementById("gifexportdo").textContent = "export as gif"
+    $$("gifexportdo").textContent = "export as gif"
     setStatus("stopped rendering gif"); rcanvas()
 }
 
@@ -649,7 +709,7 @@ fo.getPixel = (x,y,i) => {
     return [imgr.data[L*4],imgr.data[L*4+1],imgr.data[L*4+2],imgr.data[L*4+3]]
 }
 fo.getDims = (i) => {
-    if (i == -1) return [Number(document.getElementById("width").value),Number(document.getElementById("height").value)]
+    if (i == -1) return [Number($$("width").value),Number($$("height").value)]
     if (imgs[i] == undefined && i != -1) return [-1,-1]
     return [imgs[i].width,imgs[i].height]
 }
@@ -672,10 +732,10 @@ fo.rgb2hsv = (r,g,b) => {
     return [(d==0?0:cM==r_?60*(fo.mod((g_-b_)/d,6)):cM==g_?60*((b_-r_)/d+2):cM==b_?60*((r_-g_)/d+4):0),(cM==0?0:d/cM),cM]
 }
 fo.text = (s,px,py,align,col,font,rot) => {
-    ff.fillStyle = col || "#ffffff"
-    ff.font = font || "20px \"Consolas\", monospace"
-    ff.textBaseline = ["top","middle","alphabetic"][(align||[0,0])[1]]
-    ff.textAlign = ["left","center","right"][(align||[0,0])[0]]
+    ff.fillStyle = col == undefined ? "ffffff" : col
+    ff.font = font == undefined ? "20px \"Consolas\", monospace" : font
+    ff.textBaseline = ["top","middle","alphabetic"][(align == undefined ? [0,0] : align)[1]]
+    ff.textAlign = ["left","center","right"][(align == undefined ? [0,0] : align)[0]]
     if (rot == undefined) { ff.fillText(s,px,py) } else {
         ff.translate(px,py)
         ff.rotate(rot)
