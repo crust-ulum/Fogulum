@@ -10,7 +10,7 @@ document.body.setAttribute("style","background-color:black")
 
 e = document.createElement("div")
 e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;font-size:30px")
-e.textContent = "Fogulum 1.(3 1/2).(5 1/2)[cbrt(.)]3[cbrt(.)]3[cbrt(.)]3"
+e.textContent = "Fogulum 1.(3 1/2).(5 1/2)[qurt(.)]4[qurt(.)]4[qurt(.)]4[qurt(.)]4"
 
 document.body.appendChild(e)
 
@@ -396,6 +396,7 @@ function downloadImage() {
 selectedEff = 0
 effs = [{t: "#", bc: "// beforecode", c: "return [127,0,255,255]", ac: "// aftercode", d: false}]
 function ssaveEff() {
+    if (effs.length == 0) return
     effs[selectedEff].bc = document.getElementById("beforecode").value||"// beforecode"
     effs[selectedEff].c = document.getElementById("code").value
     effs[selectedEff].ac = document.getElementById("aftercode").value||"// aftercode"
@@ -413,7 +414,7 @@ function manageEff(u) {
 function addEff(title,code,disabled) {
     if (effs.length == 0) {
         effs = [{t: title, bc: code[0], c: code[1], ac: code[2], d: disabled}]
-        selEff(0,true)
+        selEff(0,false)
     } else {
         let neffs = []
         for (let i = 0; i < effs.length; i++) {
@@ -679,6 +680,7 @@ fo.text = (s,px,py,align,col,font,rot) => {
         ff.translate(px,py)
         ff.rotate(rot)
         ff.fillText(s,0,0)
+        ff.setTransform(1,0,0,1,0,0)
     }
 }
 
