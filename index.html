@@ -11,7 +11,7 @@ $$ = (x) => document.getElementById(x)
 
 e = document.createElement("div")
 e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;font-size:30px")
-e.innerHTML = "Fogulum 1.4"
+e.innerHTML = "Fogulum 1.4.2"
 
 document.body.appendChild(e)
 
@@ -78,7 +78,6 @@ document.body.appendChild(document.createElement("br"))
 e = document.createElement("div")
 e.setAttribute("id","eff")
 document.body.appendChild(e)
-
 
 e = document.createElement("textarea")
 e.setAttribute("style","width:100%;height:25px;"+st)
@@ -264,6 +263,7 @@ fo is a variable that has some functions.
 <font color="#804">fo.</font><font color="#f08">mod(x,y)</font> - the remainder of x/y. (always positive)
 <font color="#804">fo.</font><font color="#f08">hsv2rgb(h,s,v)</font> - converts [H,S,V] into [R,G,B].
 <font color="#804">fo.</font><font color="#f08">rgb2hsv(r,g,b)</font> - converts [R,G,B] into [H,S,V].
+<font color="#804">fo.</font><font color="#f08">log(s)</font> - shows a log into the status. can also be changed by "fo.logged = s".
 
 <font color="#804">fo.</font><font color="#f08">text(s,px,py,align,col,font,rot)</font>
 puts text into the canvas. parameters =>
@@ -272,9 +272,9 @@ px, py - the position of the font.
 align - alignment. must be [a,b]. a is x and b is y.
 if a is 0, leftmost. if a is 1, center. if a is 2, rightmost.
 if b is 0, topmost. if b is 1, center. if b is 2, bottommost. its like:
-[0.0     1.0     2.0] 
-[0.1     1.1     2.1]
-[0.2     1.2     2.2]. defaults to top left.
+[0.0 - 1.0 - 2.0] 
+[0.1 - 1.1 - 2.1]
+[0.2 - 1.2 - 2.2]. defaults to top left.
 col - the color of the font. may be #hexhex, hsv(), rgb(), etc. css colors.
 font - font size and family.
 rot - rotation of text. is in radians. goes clockwise.
@@ -562,7 +562,11 @@ function updEff() {
 updEff()
 function setStatus(u) {
     $$("welcome").innerHTML = ""
-    $$("status").textContent = u
+    if (fo.logged == "") {
+        $$("status").textContent = u
+    } else {
+        $$("status").textContent = `${u}\nlog: ${fo.logged}`
+    }
 }
 autoRendering = false
 function autoRender(x) {
@@ -713,7 +717,7 @@ fo.getDims = (i) => {
     if (imgs[i] == undefined && i != -1) return [-1,-1]
     return [imgs[i].width,imgs[i].height]
 }
-fo.r = (x,y) => sqrt(x*x+y*y)
+fo.r = (x,y) => (x*x+y*y)**0.5
 fo.a = (x,y) => Math.atan2(y,x)
 fo.e = (r,a) => [Math.cos(a)*r,Math.sin(a)*r]
 fo.mod = (x,y) => x-Math.floor(x/y)*y
@@ -742,6 +746,10 @@ fo.text = (s,px,py,align,col,font,rot) => {
         ff.fillText(s,0,0)
         ff.setTransform(1,0,0,1,0,0)
     }
+}
+fo.logged = ""
+fo.log = (s) => {
+    fo.logged = s
 }
 
 
