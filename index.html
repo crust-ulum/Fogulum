@@ -11,7 +11,7 @@ $$ = (x) => document.getElementById(x)
 
 e = document.createElement("div")
 e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;font-size:30px")
-e.innerHTML = "Fogulum 1.4.2"
+e.innerHTML = "Fogulum 1.4.2.2"
 
 document.body.appendChild(e)
 
@@ -187,6 +187,7 @@ e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;white-spa
 e.innerHTML =
 `welcome to <r style="text-decoration:underline">fogulum</r>, a new js image editor engine made by crustulum.
 this is an image editor that uses javascript to create effects. this is the manual and credits.
+<a href="https://www.codecademy.com/learn/introduction-to-javascript" style="color:#ff0">if you're a bit new to javascript, codeacademy can provide a course for beginners.</a>.
 the ui may look very complicated, but, as you use this engine, many things will make sense and will be easy to use.
 
 effects are executed from left to right.
@@ -638,7 +639,7 @@ function exportProject() {
     let project = {images:JSON.stringify(imgsdata),effects:JSON.stringify(effs),resolution:`[${$$("width").value},${$$("height").value}]`}
     project = JSON.stringify(project)
     let dwl = document.createElement("a")
-    dwl.setAttribute("download",dwln+".txt")
+    dwl.setAttribute("download",dwln)
     dwl.setAttribute("href", "data:text/plain;charset=utf-8," + encodeURIComponent(project))
     dwl.click()
     setStatus("exported project")
