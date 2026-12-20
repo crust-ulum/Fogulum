@@ -17,7 +17,7 @@ $$ = (x) => document.getElementById(x)
 
 e = document.createElement("div")
 e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;font-size:30px")
-e.innerHTML = "Fogulum 1.4.4.0x123456789ABCDEF"
+e.innerHTML = "Fogulum 1.4.4.2727↑↑disappointment"
 
 document.body.appendChild(e)
 
@@ -717,7 +717,7 @@ fo.getPixel = (x,y,i) => {
     let imgr = i==-1?X:imgs[i]
     let w = imgr.width
 	let h = imgr.height
-    let L = (fi(x)-w*fi(x/w))+(fi(y)-h*fi(y/h))*h
+    let L = (fi(x)-w*fi(x/w))+(fi(y)-h*fi(y/h))*w
     return [imgr.data[L*4],imgr.data[L*4+1],imgr.data[L*4+2],imgr.data[L*4+3]]
 }
 fo.getDims = (i) => {
