@@ -725,9 +725,9 @@ fo.getPixel = (x,y,i) => {
     if (i == undefined) i = 0
     if (ENGINE.imgs[i] == undefined && i != -1) return null
     let fi = Math.floor
-    let imgr = i==-1?X:ENGINE.imgs[i]
-    let w = ENGINE.imgr.width
-    let h = ENGINE.imgr.height
+    let imgr = i==-1?ENGINE.X:ENGINE.imgs[i]
+    let w = imgr.width
+    let h = imgr.height
     let L = (fi(x)-w*fi(x/w))+(fi(y)-h*fi(y/h))*w
     return [imgr.data[L*4],imgr.data[L*4+1],imgr.data[L*4+2],imgr.data[L*4+3]]
 }
