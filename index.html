@@ -11,13 +11,16 @@
 <body>
 <script>
 
-st = "font-family:\"Consolas\",monospace;color:white;background-color:black;border:none;outline:white solid 1px"
+// this is basically what happened for 1.5, just putting everything inside this variable
+ENGINE = {}
+
+ENGINE.st = "font-family:\"Consolas\",monospace;color:white;background-color:black;border:none;outline:white solid 1px"
 document.body.setAttribute("style","background-color:black")
-$$ = (x) => document.getElementById(x)
+ENGINE.$$ = (x) => document.getElementById(x)
 
 e = document.createElement("div")
 e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;font-size:30px")
-e.innerHTML = "Fogulum 1.4.4.2727↑↑disappointment"
+e.innerHTML = "Fogulum 1.5 <font color='#888' style='font-size:20px'>yeah!!!</font>"
 
 document.body.appendChild(e)
 
@@ -31,8 +34,8 @@ e.setAttribute("style","display:none")
 e.setAttribute("type","file")
 e.setAttribute("multiple","")
 e.setAttribute("id","upload")
-e.oninput = processImages
-$$("s_upload").appendChild(e)
+e.oninput = () => {ENGINE.clap(); ENGINE.processImages()}
+ENGINE.$$("s_upload").appendChild(e)
 
 e = document.createElement("label")
 e.textContent = "import project"
@@ -43,8 +46,8 @@ e = document.createElement("input")
 e.setAttribute("style","display:none")
 e.setAttribute("type","file")
 e.setAttribute("id","import")
-e.oninput = importProject
-$$("s_import").appendChild(e)
+e.oninput = () => {ENGINE.clap(); ENGINE.importProject()}
+ENGINE.$$("s_import").appendChild(e)
 
 document.body.appendChild(document.createElement("br"))
 
@@ -55,28 +58,27 @@ e.setAttribute("id","images")
 document.body.appendChild(e)
 
 document.body.appendChild(document.createElement("br"))
-document.body.appendChild(document.createElement("br"))
 
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "+add"; e.onclick = () => manageEff(1)
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "+add"; e.onclick = () => {ENGINE.snap(); ENGINE.manageEff(1)}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "-sub"; e.onclick = () => manageEff(2)
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "-sub"; e.onclick = () => {ENGINE.snap(); ENGINE.manageEff(2)}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "*dup"; e.onclick = () => manageEff(3)
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "*dup"; e.onclick = () => {ENGINE.snap(); ENGINE.manageEff(3)}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "/dis"; e.onclick = () => manageEff(4)
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "/dis"; e.onclick = () => {ENGINE.snap(); ENGINE.manageEff(4)}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "<lef"; e.onclick = () => manageEff(5)
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "<lef"; e.onclick = () => {ENGINE.snap(); ENGINE.manageEff(5)}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "rig>"; e.onclick = () => manageEff(6)
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "rig>"; e.onclick = () => {ENGINE.snap(); ENGINE.manageEff(6)}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = ":nam"; e.onclick = () => manageEff(7)
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = ":nam"; e.onclick = () => {ENGINE.snap(); ENGINE.manageEff(7)}
 document.body.appendChild(e)
 
 document.body.appendChild(document.createElement("br"))
@@ -86,19 +88,19 @@ e.setAttribute("id","eff")
 document.body.appendChild(e)
 
 e = document.createElement("textarea")
-e.setAttribute("style","width:100%;height:25px;"+st)
+e.setAttribute("style","width:100%;height:25px;"+ENGINE.st)
 e.value = "o = 0 // initcode"
 e.setAttribute("id","initcode")
 document.body.appendChild(document.createElement("br"))
 document.body.appendChild(e)
 e = document.createElement("textarea")
-e.setAttribute("style","width:100%;height:25px;"+st)
+e.setAttribute("style","width:100%;height:25px;"+ENGINE.st)
 e.value = "o++; return o <= 1 // repeatcode"
 e.setAttribute("id","repeatcode")
 document.body.appendChild(e)
 document.body.appendChild(document.createElement("br"))
 e = document.createElement("textarea")
-e.setAttribute("style","width:100%;height:25px;"+st)
+e.setAttribute("style","width:100%;height:25px;"+ENGINE.st)
 e.value = "// exitcode"
 e.setAttribute("id","exitcode")
 document.body.appendChild(e)
@@ -107,19 +109,19 @@ document.body.appendChild(document.createElement("br"))
 
 document.body.appendChild(document.createElement("br"))
 e = document.createElement("textarea")
-e.setAttribute("style","width:100%;height:25px;"+st)
+e.setAttribute("style","width:100%;height:25px;"+ENGINE.st)
 e.value = "// beforecode"
 e.setAttribute("id","beforecode")
 document.body.appendChild(e)
 document.body.appendChild(document.createElement("br"))
 e = document.createElement("textarea")
-e.setAttribute("style","width:100%;height:200px;"+st)
+e.setAttribute("style","width:100%;height:200px;"+ENGINE.st)
 e.value = "return [127,0,255,255]"
 e.setAttribute("id","code")
 document.body.appendChild(e)
 document.body.appendChild(document.createElement("br"))
 e = document.createElement("textarea")
-e.setAttribute("style","width:100%;height:25px;"+st)
+e.setAttribute("style","width:100%;height:25px;"+ENGINE.st)
 e.value = "// aftercode"
 e.setAttribute("id","aftercode")
 document.body.appendChild(e)
@@ -127,11 +129,11 @@ document.body.appendChild(e)
 document.body.appendChild(document.createElement("br"))
 
 e = document.createElement("input")
-e.setAttribute("type","number"); e.setAttribute("style",st+";width:80px")
+e.setAttribute("type","number"); e.setAttribute("style",ENGINE.st+";width:80px")
 e.value = "256"; e.setAttribute("id","width")
 document.body.appendChild(e)
 e = document.createElement("input")
-e.setAttribute("type","number"); e.setAttribute("style",st+";width:80px")
+e.setAttribute("type","number"); e.setAttribute("style",ENGINE.st+";width:80px")
 e.value = "256"; e.setAttribute("id","height")
 document.body.appendChild(e)
 
@@ -149,32 +151,32 @@ e.value = "32"; e.setAttribute("id","gif_quality")
 document.body.appendChild(e)
 
 document.body.appendChild(document.createElement("br"))
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "render"; e.onclick = render
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "render"; e.onclick = () => {ENGINE.clap(); ENGINE.render()}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "copy"; e.onclick = copyImage
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "copy"; e.onclick = () => {ENGINE.clap(); ENGINE.copyImage()}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "download"; e.onclick = downloadImage
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "download"; e.onclick = () => {ENGINE.clap(); ENGINE.downloadImage()}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st); e.setAttribute("id", "autorender")
-e.textContent = "auto-render"; e.onclick = () => autoRender()
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st); e.setAttribute("id", "autorender")
+e.textContent = "auto-render"; e.onclick = () => {ENGINE.clap(); ENGINE.autoRender()}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "clear images"; e.onclick = clearImages
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "clear images"; e.onclick = () => {ENGINE.clap(); ENGINE.clearImages()}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "save"; e.onclick = saveSession
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "save"; e.onclick = () => {ENGINE.clap(); ENGINE.saveSession()}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st)
-e.textContent = "export"; e.onclick = exportProject
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st)
+e.textContent = "export"; e.onclick = () => {ENGINE.clap(); ENGINE.exportProject()}
 document.body.appendChild(e)
-e = document.createElement("button"); e.setAttribute("style",st); e.setAttribute("id", "gifexport")
-e.textContent = "gif"; e.onclick = gifExportToggle
+e = document.createElement("button"); e.setAttribute("style",ENGINE.st); e.setAttribute("id", "gifexport")
+e.textContent = "gif"; e.onclick = () => {ENGINE.clap(); ENGINE.gifExportToggle()}
 document.body.appendChild(e)
 e = document.createElement("button"); e.setAttribute("style","display:none"); e.setAttribute("id", "gifexportdo")
-e.textContent = "export as gif"; e.onclick = gifExportRun
+e.textContent = "export as gif"; e.onclick = () => {ENGINE.clap(); ENGINE.gifExportRun()}
 document.body.appendChild(e)
 
 document.body.appendChild(document.createElement("br"))
@@ -191,16 +193,16 @@ document.body.appendChild(document.createElement("br"))
 e = document.createElement("div")
 e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;white-space:pre-line;word-break:break-word")
 e.innerHTML =
-`welcome to <r style="text-decoration:underline">fogulum</r>, a new js image editor engine made by crustulum.
+`welcome to <r style="text-decoration:underline">fogulum</r>, a js image editor engine made by crustulum.
 this is an image editor that uses javascript to create effects. this is the manual and credits.
-<a href="https://www.codecademy.com/learn/introduction-to-javascript" style="color:#ff0">if you're a bit new to javascript, codeacademy can provide a course for beginners.</a>.
+<a href="https://www.codecademy.com/learn/introduction-to-javascript" style="color:#ff0">if you're a bit new to javascript, codeacademy can provide a course for beginners.</a>
 the ui may look very complicated, but, as you use this engine, many things will make sense and will be easy to use.
 
 effects are executed from left to right.
 pixel data is stored as [<font color="#f00">R</font>,<font color="#0f0">G</font>,<font color="#00f">B</font>,A], these numbers range from 0-255.
 the initial image has the whole thing being [0,0,0,0] and has a specific resolution.
 for every pixel, you must return [<font color="#f00">R</font>,<font color="#0f0">G</font>,<font color="#00f">B</font>,A]. this denotes the color of the pixel of the new image.
-PLEASE NOTE: f and ff are core parts of the engine, so dont declare any variables that overwrite it.
+<i>technical details: ENGINE.ff is the CanvasRenderingContext2D (ctx) of the canvas. you can do stuff like ENGINE.ff.circle(), etc. using it.</i>
 
 <r style="text-decoration:underline">variables =></r>
 <font color="#f0f">c</font> - the pixel data at that point of the image [<font color="#f00">R</font>,<font color="#0f0">G</font>,<font color="#00f">B</font>,A].
@@ -295,91 +297,94 @@ llama
 `
 e.setAttribute("id","welcome")
 document.body.appendChild(e)
+e = undefined
 
-const f = document.createElement("canvas")
-f.setAttribute("width","1px")
-f.setAttribute("height","1px")
-document.body.appendChild(f)
-const ff = f.getContext('2d',{willReadFrequently:true})
+ENGINE.f = document.createElement("canvas")
+ENGINE.f.setAttribute("width","1px")
+ENGINE.f.setAttribute("height","1px")
+document.body.appendChild(ENGINE.f)
+ENGINE.ff = ENGINE.f.getContext('2d',{willReadFrequently:true})
 
-imgs = []; imgsdata = []; V = 1
-function rcanvas() {
-    f.width = 1; f.height = 1
-    ff.clearRect(0,0,1,1)
+ENGINE.imgs = []; ENGINE.imgsdata = []; V = 1
+ENGINE.rcanvas = () => {
+    ENGINE.f.width = 1; ENGINE.f.height = 1
+    ENGINE.ff.clearRect(0,0,1,1)
 }
-function processImages() {
-    $$("images").textContent = ""
-    ss = $$("upload").files
+ENGINE.processImages = () => {
+    ENGINE.$$("images").textContent = ""
+    ss = ENGINE.$$("upload").files
     for (let s of ss) if (!s) return
     let imagesname = []
     for (let s of ss) imagesname.push(s.name)
-    imgs = []; imgsdata = []
+    ENGINE.imgs = []; ENGINE.imgsdata = []
     for (let si = 0; si < ss.length; si++) {
-        s = ss[si]
-        rdr = new FileReader()
-        rdr.onload = (event) => {  
+        let s = ss[si]
+        ENGINE.rdr = new FileReader()
+        ENGINE.rdr.onload = (event) => {  
             let im = new Image()
             im.src = event.target.result
             im.onload = () => {
-                f.width = im.width; f.height = im.height
-                $$("images").textContent += `(${si}) ${imagesname[si]}: ${f.width}x${f.height}\n`
-                imgsdata.push({w:im.width,h:im.height,s:im.src,n:imagesname[si]})
-                ff.clearRect(0,0,f.width,f.height)
-                ff.drawImage(im,0,0)
-                let ig = ff.getImageData(0,0,f.width,f.height)
-                imgs.push(ig)
+                ENGINE.f.width = im.width; ENGINE.f.height = im.height
+                ENGINE.$$("images").textContent += `(${si}) ${imagesname[si]}: ${ENGINE.f.width}x${ENGINE.f.height}\n`
+                ENGINE.imgsdata.push({w:im.width,h:im.height,s:im.src,n:imagesname[si]})
+                ENGINE.ff.clearRect(0,0,ENGINE.f.width,ENGINE.f.height)
+                ENGINE.ff.drawImage(im,0,0)
+                let ig = ENGINE.ff.getImageData(0,0,ENGINE.f.width,ENGINE.f.height)
+                ENGINE.imgs.push(ig)
             }
         }
-        rdr.readAsDataURL(s)
+        ENGINE.rdr.readAsDataURL(s)
     }
-    rcanvas()
-    setStatus("processed image(s)")
+    ENGINE.rcanvas()
+    ENGINE.setStatus("processed image(s)")
 }
-function ecanvas(w,h) {
+ENGINE.ecanvas = (w,h) => {
     let ik = new Image(w,h)
     ik.src = ""
-    f.width = w; f.height = h
-    ff.clearRect(0,0,f.width,f.height)
-    ff.drawImage(ik,0,0,ik.width,ik.height,0,0,f.width,f.height)
+    ENGINE.f.width = w; ENGINE.f.height = h
+    ENGINE.ff.clearRect(0,0,ENGINE.f.width,ENGINE.f.height)
+    ENGINE.ff.drawImage(ik,0,0,ik.width,ik.height,0,0,ENGINE.f.width,ENGINE.f.height)
 }
-function handleError(E) {
-    setStatus(E); rcanvas()
+ENGINE.handleError = (E) => {
+    ENGINE.setStatus(E); ENGINE.rcanvas()
 }
-function render() {
-    ssaveEff()
-    setStatus("rendering")
+ENGINE.render = () => {
+    ENGINE.ssaveEff()
+    ENGINE.setStatus("rendering")
     let tt = Date.now()
-    ff.clearRect(0,0,f.width,f.height)
-    try { ecanvas(Number($$("width").value),Number($$("height").value)) } catch (error) { setStatus(`invalid dimensions`); rcanvas(); return }
-    X = ff.getImageData(0,0,f.width,f.height)
-    let w = f.width
-    let h = f.height
-    for (let ii = 0; ii < effs.length; ii++) {
-        if (effs[ii].d == true) continue
+    ENGINE.ff.clearRect(0,0,ENGINE.f.width,ENGINE.f.height)
+    try {
+        ENGINE.ecanvas(Number(ENGINE.$$("width").value),Number(ENGINE.$$("height").value))
+    } catch (error) { ENGINE.handleError(`invalid dimensions`); return }
+    ENGINE.X = ENGINE.ff.getImageData(0,0,ENGINE.f.width,ENGINE.f.height)
+    let w = ENGINE.f.width
+    let h = ENGINE.f.height
+    for (let ii = 0; ii < ENGINE.effs.length; ii++) {
+        if (ENGINE.effs[ii].d == true) continue
         let IC = null; let RC = null; let EC = null; let BC = null; let AC = null; let C = null
         try {
-            IC = new Function("t","w","h",effs[ii].ic)
-            RC = new Function("t","w","h",effs[ii].rc)
-            EC = new Function("t","w","h",effs[ii].ec)
-            BC = new Function("t","w","h",effs[ii].bc)
-            AC = new Function("t","w","h",effs[ii].ac)
-            C = new Function("x","y","t","c","w","h",effs[ii].c)
+            IC = new Function("t","w","h",ENGINE.effs[ii].ic)
+            RC = new Function("t","w","h",ENGINE.effs[ii].rc)
+            EC = new Function("t","w","h",ENGINE.effs[ii].ec)
+            BC = new Function("t","w","h",ENGINE.effs[ii].bc)
+            AC = new Function("t","w","h",ENGINE.effs[ii].ac)
+            C = new Function("x","y","t","c","w","h",ENGINE.effs[ii].c)
         } catch (error) {
-            handleError(`there was an error parsing at effect #${ii+1}:\n${error.stack}`); rcanvas(); return
+            ENGINE.handleError(`there was an error parsing at effect #${ii+1}:\n${error.stack}`); return
         }
-        try { IC(tt,w,h) } catch (error) { setStatus(`there was an error at the initcode:\n${error.stack}`); rcanvas(); return }
+        try { IC(tt,w,h) } catch (error) { ENGINE.handleError(`there was an error at the initcode:\n${error.stack}`); return }
         let repeating = true
         while (repeating) {
-            try { repeating = RC(tt,w,h) } catch (error) { setStatus(`there was an error at the repeatcode:\n${error.stack}`); rcanvas(); return }
-            if (repeating) {} else { break }
-            try { BC(tt,w,h) } catch (error) { setStatus(`there was an error at the beforecode:\n${error.stack}`); rcanvas(); return }
-            X = ff.getImageData(0,0,f.width,f.height)
+            try { repeating = RC(tt,w,h) } catch (error) { ENGINE.handleError(`there was an error at the repeatcode:\n${error.stack}`); return }
+            if (!repeating) { break }
+            try { BC(tt,w,h) } catch (error) { ENGINE.handleError(`there was an error at the beforecode:\n${error.stack}`); return }
+            ENGINE.X = ENGINE.ff.getImageData(0,0,ENGINE.f.width,ENGINE.f.height)
             let nd = []
             try {
                 for (let i = 0; i < w * h; i++) {
                     let x = i % w
                     let y = Math.floor(i/w)
-                    let c = C(x,y,tt,[X.data[i*4],X.data[i*4+1],X.data[i*4+2],X.data[i*4+3]],w,h)
+                    let c = C(x,y,tt,[ENGINE.X.data[i*4],ENGINE.X.data[i*4+1],ENGINE.X.data[i*4+2],ENGINE.X.data[i*4+3]],w,h)
                     if (typeof c == 'number') { c = [(c>>16)&255,(c>>8)&255,c&255,255] }
                     if (c.length == 3) { c.push(255) }
                     nd[i*4] = c[0]
@@ -388,272 +393,272 @@ function render() {
                     nd[i*4+3] = c[3]
                 }
             } catch (error) {
-                setStatus(`there was an error at the code:\n${error.stack}`); rcanvas(); return
+                ENGINE.handleError(`there was an error at the code:\n${error.stack}`); return
             }
             for (let k = 0; k < nd.length; k++) {
-                X.data[k] = nd[k]
+                ENGINE.X.data[k] = nd[k]
             }
-            ff.putImageData(X,0,0)
-            try { AC(tt,w,h) } catch (error) { setStatus(`there was an error at the aftercode:\n${error.stack}`); rcanvas(); return }
+            ENGINE.ff.putImageData(ENGINE.X,0,0)
+            try { AC(tt,w,h) } catch (error) { ENGINE.handleError(`there was an error at the aftercode:\n${error.stack}`); return }
         }
-        try { EC(tt,w,h) } catch (error) { setStatus(`there was an error at the exitcode:\n${error.stack}`); rcanvas(); return }
+        try { EC(tt,w,h) } catch (error) { ENGINE.handleError(`there was an error at the exitcode:\n${error.stack}`); return }
     }
-    if (constructinggif) {
-        setStatus(`rendered frame ${V} of ${$$("gif_frames").value} (${(V/Number($$("gif_frames").value)*100).toFixed(2)}) in ${(Date.now()-tt)/1000}s`)
-        GIF.addFrame(ff, false); V++
-        if (V > Number($$("gif_frames").value)) {
-            constructinggif = false; V = 1; autoRender(false)
+    if (ENGINE.constructinggif) {
+        ENGINE.setStatus(`rendered frame ${V} of ${ENGINE.$$("gif_frames").value} (${(V/Number(ENGINE.$$("gif_frames").value)*100).toFixed(2)}%) in ${(Date.now()-tt)/1000}s`)
+        ENGINE.GIF.addFrame(ENGINE.ff, false); V++
+        if (V > Number(ENGINE.$$("gif_frames").value)) {
+            ENGINE.constructinggif = false; V = 1; ENGINE.autoRender(false)
             let dwln = prompt("gif name:","fogulum_gif")
             if (dwln == null) { return } else { gifExportStop() }
-            GIF.finish()
-            vg = GIF
-            GIF.download(dwln)
-            $$("gifexportdo").textContent = "export as gif"
-            setStatus("downloaded rendered gif")
+            ENGINE.GIF.finish()
+            ENGINE.vg = ENGINE.GIF
+            ENGINE.GIF.download(dwln)
+            ENGINE.$$("gifexportdo").textContent = "export as gif"
+            ENGINE.setStatus("downloaded rendered gif")
         }
     } else {
-        setStatus(`rendered in ${(Date.now()-tt)/1000}s`)
+        ENGINE.setStatus(`rendered in ${(Date.now()-tt)/1000}s`)
     }
 }
-function copyImage() {
-    f.toBlob((blob)=>{
+ENGINE.copyImage = () => {
+    ENGINE.f.toBlob((blob)=>{
         const item = new ClipboardItem({"image/png": blob})
         navigator.clipboard.write([item])
     })
-    setStatus("copied")
+    ENGINE.setStatus("copied")
 }
-function downloadImage() {
+ENGINE.downloadImage = () => {
     let dwln = prompt("image name:","fogulum_image")
     if (dwln == null) { return } else { dwln += ".png" }
     let dwl = document.createElement("a")
     dwl.setAttribute("download",dwln)
-    f.toBlob((blob)=>{
+    ENGINE.f.toBlob((blob)=>{
         let url = URL.createObjectURL(blob)
         dwl.setAttribute("href", url)
         dwl.click()
     })
-    setStatus("downloaded")
+    ENGINE.setStatus("downloaded")
 }
-selectedEff = 0
-effs = [{t: "#", bc: "// beforecode", c: "return [127,0,255,255]", ac: "// aftercode", ic: "o = 0 // initcode", rc: "o++; return o <= 1 // repeatcode", ec: "// exitcode", d: false}]
-function ssaveEff() {
-    if (effs.length == 0) return
-    effs[selectedEff].ic = $$("initcode").value == undefined   ? "o = 0 // initcode"                : $$("initcode").value
-    effs[selectedEff].rc = $$("repeatcode").value == undefined ? "o++; return o <= 1 // repeatcode" : $$("repeatcode").value
-    effs[selectedEff].ec = $$("exitcode").value == undefined   ? "// exitcode"                      : $$("exitcode").value
-    effs[selectedEff].bc = $$("beforecode").value == undefined ? "// beforecode"                    : $$("beforecode").value
-    effs[selectedEff].c  = $$("code").value == undefined       ? "return c"                         : $$("code").value
-    effs[selectedEff].ac = $$("aftercode").value == undefined  ? "// aftercode"                     : $$("aftercode").value
+ENGINE.selectedEff = 0
+ENGINE.effs = [{t: "#", bc: "// beforecode", c: "return [127,0,255,255]", ac: "// aftercode", ic: "o = 0 // initcode", rc: "o++; return o <= 1 // repeatcode", ec: "// exitcode", d: false}]
+ENGINE.ssaveEff = () => {
+    if (ENGINE.effs.length == 0) return
+    ENGINE.effs[ENGINE.selectedEff].ic = ENGINE.$$("initcode").value == undefined   ? "o = 0 // initcode"                : ENGINE.$$("initcode").value
+    ENGINE.effs[ENGINE.selectedEff].rc = ENGINE.$$("repeatcode").value == undefined ? "o++; return o <= 1 // repeatcode" : ENGINE.$$("repeatcode").value
+    ENGINE.effs[ENGINE.selectedEff].ec = ENGINE.$$("exitcode").value == undefined   ? "// exitcode"                      : ENGINE.$$("exitcode").value
+    ENGINE.effs[ENGINE.selectedEff].bc = ENGINE.$$("beforecode").value == undefined ? "// beforecode"                    : ENGINE.$$("beforecode").value
+    ENGINE.effs[ENGINE.selectedEff].c  = ENGINE.$$("code").value == undefined       ? "return c"                         : ENGINE.$$("code").value
+    ENGINE.effs[ENGINE.selectedEff].ac = ENGINE.$$("aftercode").value == undefined  ? "// aftercode"                     : ENGINE.$$("aftercode").value
 }
-function manageEff(u) {
-    ssaveEff()
-    if (u == 1) addEff("#",["","return c","","o = 0","o++; return o <= 1",""],false)
-    else if (u == 2) subEff()
-    else if (u == 3) dupEff()
-    else if (u == 4) disEff()
-    else if (u == 5) lefEff()
-    else if (u == 6) rigEff()
-    else if (u == 7) namEff()
+ENGINE.manageEff = (u) => {
+    ENGINE.ssaveEff()
+    if (u == 1) ENGINE.addEff("#",["","return c","","o = 0","o++; return o <= 1",""],false)
+    else if (u == 2) ENGINE.subEff()
+    else if (u == 3) ENGINE.dupEff()
+    else if (u == 4) ENGINE.disEff()
+    else if (u == 5) ENGINE.lefEff()
+    else if (u == 6) ENGINE.rigEff()
+    else if (u == 7) ENGINE.namEff()
 }
-function addEff(title,code,disabled) {
+ENGINE.addEff = (title,code,disabled) => {
     let neff = {t: title, bc: code[0], c: code[1], ac: code[2], ic: code[3], rc: code[4], ec: code[5], d: disabled}
-    if (effs.length == 0) {
-        effs = [neff]
-        selEff(0,false)
+    if (ENGINE.effs.length == 0) {
+        ENGINE.effs = [neff]
+        ENGINE.selEff(0,false)
     } else {
         let neffs = []
-        for (let i = 0; i < effs.length; i++) {
-            neffs.push(effs[i])
-            if (i == selectedEff) {
+        for (let i = 0; i < ENGINE.effs.length; i++) {
+            neffs.push(ENGINE.effs[i])
+            if (i == ENGINE.selectedEff) {
                 neffs.push(neff)
             }
         }
-        effs = neffs
-        selEff(selectedEff+1,true)
+        ENGINE.effs = neffs
+        ENGINE.selEff(ENGINE.selectedEff+1,true)
     }
-    updEff()
+    ENGINE.updEff()
 }
-function subEff() {
-    if (effs.length == 0) return
+ENGINE.subEff = () => {
+    if (ENGINE.effs.length == 0) return
     let neffs = []
-    for (let i = 0; i < effs.length; i++) {
-        if (i != selectedEff) {
-            neffs.push(effs[i])
+    for (let i = 0; i < ENGINE.effs.length; i++) {
+        if (i != ENGINE.selectedEff) {
+            neffs.push(ENGINE.effs[i])
         }
     }
-    $$("initcode").value = effs[selectedEff].ic
-    $$("repeatcode").value = effs[selectedEff].rc
-    $$("exitcode").value = effs[selectedEff].ec
-    $$("beforecode").value = effs[selectedEff].bc
-    $$("code").value = effs[selectedEff].c
-    $$("aftercode").value = effs[selectedEff].ac
-    effs = neffs
-    selEff(Math.max(0,selectedEff-1),false)
-    updEff()
+    ENGINE.$$("initcode").value = ENGINE.effs[ENGINE.selectedEff].ic
+    ENGINE.$$("repeatcode").value = ENGINE.effs[ENGINE.selectedEff].rc
+    ENGINE.$$("exitcode").value = ENGINE.effs[ENGINE.selectedEff].ec
+    ENGINE.$$("beforecode").value = ENGINE.effs[ENGINE.selectedEff].bc
+    ENGINE.$$("code").value = ENGINE.effs[ENGINE.selectedEff].c
+    ENGINE.$$("aftercode").value = ENGINE.effs[ENGINE.selectedEff].ac
+    ENGINE.effs = neffs
+    ENGINE.selEff(Math.max(0,ENGINE.selectedEff-1),false)
+    ENGINE.updEff()
 }
-function dupEff() {
-    if (effs.length == 0) return
+ENGINE.dupEff = () => {
+    if (ENGINE.effs.length == 0) return
     let neffs = []
-    for (let i = 0; i < effs.length; i++) {
-        if (i == selectedEff) neffs.push(structuredClone(effs[i]))
-        neffs.push(structuredClone(effs[i]))
+    for (let i = 0; i < ENGINE.effs.length; i++) {
+        if (i == ENGINE.selectedEff) neffs.push(structuredClone(ENGINE.effs[i]))
+        neffs.push(structuredClone(ENGINE.effs[i]))
     }
-    effs = neffs
-    selEff(Math.max(0,selectedEff+1),false)
-    updEff()
+    ENGINE.effs = neffs
+    ENGINE.selEff(Math.max(0,ENGINE.selectedEff+1),false)
+    ENGINE.updEff()
 }
-function disEff() {
-    if (effs.length == 0) return
-    effs[selectedEff].d = !effs[selectedEff].d
-    updEff()
+ENGINE.disEff = () => {
+    if (ENGINE.effs.length == 0) return
+    ENGINE.effs[ENGINE.selectedEff].d = !ENGINE.effs[ENGINE.selectedEff].d
+    ENGINE.updEff()
 }
-function lefEff() {
-    if (effs.length == 0 && selectedEff > 0) return
-    let eff1 = effs[selectedEff]
-    let eff2 = effs[selectedEff-1]
-    effs[selectedEff-1] = eff1
-    effs[selectedEff] = eff2
-    updEff()
-    selEff(selectedEff-1)
+ENGINE.lefEff = () => {
+    if (ENGINE.effs.length == 0 && ENGINE.selectedEff > 0) return
+    let eff1 = ENGINE.effs[ENGINE.selectedEff]
+    let eff2 = ENGINE.effs[ENGINE.selectedEff-1]
+    ENGINE.effs[ENGINE.selectedEff-1] = eff1
+    ENGINE.effs[ENGINE.selectedEff] = eff2
+    ENGINE.updEff()
+    ENGINE.selEff(ENGINE.selectedEff-1)
 }
-function rigEff() {
-    if (effs.length == 0 && selectedEff < effs.length - 1) return
-    let eff1 = effs[selectedEff]
-    let eff2 = effs[selectedEff+1]
-    effs[selectedEff+1] = eff1
-    effs[selectedEff] = eff2
-    updEff()
-    selEff(selectedEff+1)
+ENGINE.rigEff = () => {
+    if (ENGINE.effs.length == 0 && ENGINE.selectedEff < ENGINE.effs.length - 1) return
+    let eff1 = ENGINE.effs[ENGINE.selectedEff]
+    let eff2 = ENGINE.effs[ENGINE.selectedEff+1]
+    ENGINE.effs[ENGINE.selectedEff+1] = eff1
+    ENGINE.effs[ENGINE.selectedEff] = eff2
+    ENGINE.updEff()
+    ENGINE.selEff(ENGINE.selectedEff+1)
 }
-function namEff() {
-    if (effs.length == 0) return
+ENGINE.namEff = () => {
+    if (ENGINE.effs.length == 0) return
     let newtitle = prompt("enter a name for the effect")
     if (newtitle == null) return
-    effs[selectedEff].t = newtitle
-    updEff()
+    ENGINE.effs[ENGINE.selectedEff].t = newtitle
+    ENGINE.updEff()
 }
-function selEff(u,set) {
-    if (effs.length == 0) return
+ENGINE.selEff = (u,set) => {
+    if (ENGINE.effs.length == 0) return
     if (set) {
-        effs[selectedEff].ic = $$("initcode").value
-        effs[selectedEff].rc = $$("repeatcode").value
-        effs[selectedEff].ec = $$("exitcode").value
-        effs[selectedEff].bc = $$("beforecode").value
-        effs[selectedEff].c = $$("code").value
-        effs[selectedEff].ac = $$("aftercode").value
+        ENGINE.effs[ENGINE.selectedEff].ic = ENGINE.$$("initcode").value
+        ENGINE.effs[ENGINE.selectedEff].rc = ENGINE.$$("repeatcode").value
+        ENGINE.effs[ENGINE.selectedEff].ec = ENGINE.$$("exitcode").value
+        ENGINE.effs[ENGINE.selectedEff].bc = ENGINE.$$("beforecode").value
+        ENGINE.effs[ENGINE.selectedEff].c = ENGINE.$$("code").value
+        ENGINE.effs[ENGINE.selectedEff].ac = ENGINE.$$("aftercode").value
     }
-    selectedEff = u
-    $$("initcode").value = effs[u].ic
-    $$("repeatcode").value = effs[u].rc
-    $$("exitcode").value = effs[u].ec
-    $$("beforecode").value = effs[u].bc
-    $$("code").value = effs[u].c
-    $$("aftercode").value = effs[u].ac
-    updEff()
+    ENGINE.selectedEff = u
+    ENGINE.$$("initcode").value = ENGINE.effs[u].ic
+    ENGINE.$$("repeatcode").value = ENGINE.effs[u].rc
+    ENGINE.$$("exitcode").value = ENGINE.effs[u].ec
+    ENGINE.$$("beforecode").value = ENGINE.effs[u].bc
+    ENGINE.$$("code").value = ENGINE.effs[u].c
+    ENGINE.$$("aftercode").value = ENGINE.effs[u].ac
+    ENGINE.updEff()
 }
-function updEff() {
-    let eff = $$("eff")
+ENGINE.updEff = () => {
+    let eff = ENGINE.$$("eff")
     eff.innerHTML = ""
-    for (let i = 0; i < effs.length; i++) {
+    for (let i = 0; i < ENGINE.effs.length; i++) {
         let e = document.createElement("button")
-        let opa = effs[i].d?";opacity:50%":""
-        if (i == selectedEff) {
+        let opa = ENGINE.effs[i].d?";opacity:50%":""
+        if (i == ENGINE.selectedEff) {
             e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;background-color:#444;border:none;outline:white solid 1px"+opa)
         } else {
-            e.setAttribute("style",st+opa)
+            e.setAttribute("style",ENGINE.st+opa)
         }
-        e.textContent = effs[i].t; e.onclick = () => selEff(i,true)
+        e.textContent = ENGINE.effs[i].t; e.onclick = () => { ENGINE.selEff(i,true) }
         eff.appendChild(e)
     }
 }
-updEff()
-function setStatus(u) {
-    $$("welcome").innerHTML = ""
+ENGINE.updEff()
+ENGINE.setStatus = (u) => {
+    ENGINE.$$("welcome").innerHTML = ""
     if (fo.logged == "") {
-        $$("status").textContent = u
+        ENGINE.$$("status").textContent = u
     } else {
-        $$("status").textContent = `${u}\nlog: ${fo.logged}`
+        ENGINE.$$("status").textContent = `${u}\nlog: ${fo.logged}`
     }
 }
-autoRendering = false
-function autoRender(x) {
-    if (x != undefined) { autoRendering = x } else { autoRendering = !autoRendering }
-    if (autoRendering) {
-        $$("autorender").setAttribute("style","font-family:\"Consolas\",monospace;color:black;background-color:white;border:none;outline:white solid 1px")
+ENGINE.autoRendering = false
+ENGINE.autoRender = (x) => {
+    if (x != undefined) { ENGINE.autoRendering = x } else { ENGINE.autoRendering = !ENGINE.autoRendering }
+    if (ENGINE.autoRendering) {
+        ENGINE.$$("autorender").setAttribute("style","font-family:\"Consolas\",monospace;color:black;background-color:white;border:none;outline:white solid 1px")
     } else {
-        $$("autorender").setAttribute("style",st)
+        ENGINE.$$("autorender").setAttribute("style",ENGINE.st)
     }
 }
 setInterval(()=>{
-    if (autoRendering) {
-        render()
+    if (ENGINE.autoRendering) {
+        ENGINE.render()
     }
 },0)
-function saveSession() {
-    ssaveEff()
-    localStorage.setItem("images",JSON.stringify(imgsdata))
-    localStorage.setItem("effects",JSON.stringify(effs))
-    localStorage.setItem("resolution",`[${$$("width").value},${$$("height").value}]`)
-    setStatus("session saved")
+ENGINE.saveSession = () => {
+    ENGINE.ssaveEff()
+    localStorage.setItem("images",JSON.stringify(ENGINE.imgsdata))
+    localStorage.setItem("effects",JSON.stringify(ENGINE.effs))
+    localStorage.setItem("resolution",`[${ENGINE.$$("width").value},${ENGINE.$$("height").value}]`)
+    ENGINE.setStatus("session saved")
 }
-function loadSession() {
+ENGINE.loadSession = () => {
     if (localStorage["effects"] == undefined || localStorage["resolution"] == undefined || localStorage["images"] == undefined) return
-    selectedEff = 0
-    effs = JSON.parse(localStorage["effects"])
-    for (let effs_ = 0; effs_ < effs.length; effs_++) {
-        if (effs[effs_].ic == undefined) effs[effs_].ic = "o = 0 // initcode"
-        if (effs[effs_].rc == undefined) effs[effs_].rc = "o++; return o <= 1 // repeatcode"
-        if (effs[effs_].ec == undefined) effs[effs_].ec = "// exitcode"
-        if (effs[effs_].bc == undefined) effs[effs_].bc = "// beforecode"
-        if (effs[effs_].c  == undefined) effs[effs_].c = "return c"
-        if (effs[effs_].ac == undefined) effs[effs_].ac = "// aftercode"
-        if (effs[effs_].t  == undefined) effs[effs_].t = "#"
+    ENGINE.selectedEff = 0
+    ENGINE.effs = JSON.parse(localStorage["effects"])
+    for (let effs_ = 0; effs_ < ENGINE.effs.length; effs_++) {
+        if (ENGINE.effs[effs_].ic == undefined) ENGINE.effs[effs_].ic = "o = 0 // initcode"
+        if (ENGINE.effs[effs_].rc == undefined) ENGINE.effs[effs_].rc = "o++; return o <= 1 // repeatcode"
+        if (ENGINE.effs[effs_].ec == undefined) ENGINE.effs[effs_].ec = "// exitcode"
+        if (ENGINE.effs[effs_].bc == undefined) ENGINE.effs[effs_].bc = "// beforecode"
+        if (ENGINE.effs[effs_].c  == undefined) ENGINE.effs[effs_].c = "return c"
+        if (ENGINE.effs[effs_].ac == undefined) ENGINE.effs[effs_].ac = "// aftercode"
+        if (ENGINE.effs[effs_].t  == undefined) ENGINE.effs[effs_].t = "#"
     }
     let resol = JSON.parse(localStorage["resolution"])
-    $$("width").value = resol[0] + ""
-    $$("height").value = resol[1] + ""
-    imgsdata = JSON.parse(localStorage["images"])
-    imgs = []
-    $$("images").textContent = ""
-    for (let si = 0; si < imgsdata.length; si++) {
-        let imgsdata_ = imgsdata[si]
+    ENGINE.$$("width").value = resol[0] + ""
+    ENGINE.$$("height").value = resol[1] + ""
+    ENGINE.imgsdata = JSON.parse(localStorage["images"])
+    ENGINE.imgs = []
+    ENGINE.$$("images").textContent = ""
+    for (let si = 0; si < ENGINE.imgsdata.length; si++) {
+        let imgsdata_ = ENGINE.imgsdata[si]
     	let ik = new Image(imgsdata_.w,imgsdata_.h)
     	ik.src = imgsdata_.s
         ik.addEventListener("load", ()=>{
-    	    f.width = imgsdata_.w; f.height = imgsdata_.h
-    	    ff.clearRect(0,0,f.width,f.height)
-    	    ff.drawImage(ik,0,0,ik.width,ik.height,0,0,f.width,f.height)
-            let imgs_ = ff.getImageData(0,0,f.width,f.height)
-            rcanvas()
-            imgs.push(imgs_)
-            $$("images").textContent += `(${si}) ${imgsdata_.n}: ${imgsdata_.w}x${imgsdata_.h}\n`
+    	    ENGINE.f.width = imgsdata_.w; ENGINE.f.height = imgsdata_.h
+    	    ENGINE.ff.clearRect(0,0,ENGINE.f.width,ENGINE.f.height)
+    	    ENGINE.ff.drawImage(ik,0,0,ik.width,ik.height,0,0,ENGINE.f.width,ENGINE.f.height)
+            let imgs_ = ENGINE.ff.getImageData(0,0,ENGINE.f.width,ENGINE.f.height)
+            ENGINE.rcanvas()
+            ENGINE.imgs.push(imgs_)
+            ENGINE.$$("images").textContent += `(${si}) ${imgsdata_.n}: ${imgsdata_.w}x${imgsdata_.h}\n`
         })
     }
-    $$("initcode").value = effs[0].ic
-    $$("repeatcode").value = effs[0].rc
-    $$("exitcode").value = effs[0].ec
-    $$("beforecode").value = effs[0].bc
-    $$("code").value = effs[0].c
-    $$("aftercode").value = effs[0].ac
-    updEff()
+    ENGINE.$$("initcode").value = ENGINE.effs[0].ic
+    ENGINE.$$("repeatcode").value = ENGINE.effs[0].rc
+    ENGINE.$$("exitcode").value = ENGINE.effs[0].ec
+    ENGINE.$$("beforecode").value = ENGINE.effs[0].bc
+    ENGINE.$$("code").value = ENGINE.effs[0].c
+    ENGINE.$$("aftercode").value = ENGINE.effs[0].ac
+    ENGINE.updEff()
 }
-loadSession()
-function exportProject() {
-    ssaveEff()
+ENGINE.loadSession()
+ENGINE.exportProject = () => {
+    ENGINE.ssaveEff()
     let dwln = prompt("project name:","fogulum_project")
     if (dwln == null) { return } else { dwln += ".txt" }
-    let project = {images:JSON.stringify(imgsdata),effects:JSON.stringify(effs),resolution:`[${$$("width").value},${$$("height").value}]`}
+    let project = {images:JSON.stringify(ENGINE.imgsdata),effects:JSON.stringify(ENGINE.effs),resolution:`[${ENGINE.$$("width").value},${ENGINE.$$("height").value}]`}
     project = JSON.stringify(project)
     let dwl = document.createElement("a")
     dwl.setAttribute("download",dwln)
     dwl.setAttribute("href", "data:text/plain;charset=utf-8," + encodeURIComponent(project))
     dwl.click()
-    setStatus("exported project")
+    ENGINE.setStatus("exported project")
 }
-function importProject() {
-    let project = $$("import").files[0]
-    rdr = new FileReader()
-    rdr.onload = (event) => {
+ENGINE.importProject = () => {
+    let project = ENGINE.$$("import").files[0]
+    ENGINE.rdr = new FileReader()
+    ENGINE.rdr.onload = (event) => {
         project = JSON.parse(event.target.result)
         console.log(project)
 	localStorage.setItem("images", project["images"])
@@ -661,69 +666,75 @@ function importProject() {
 	localStorage.setItem("resolution", project["resolution"])
         loadSession()
     }
-    rdr.readAsText(project)
-    setStatus("imported project")
+    ENGINE.rdr.readAsText(project)
+    ENGINE.setStatus("imported project")
 }
-function clearImages() {
-    imgs = []
-    imgsdata = []
-    $$("images").textContent = ""
+ENGINE.clearImages = () => {
+    ENGINE.imgs = []
+    ENGINE.imgsdata = []
+    ENGINE.$$("images").textContent = ""
 }
-giftoggled = false
-constructinggif = false
-function gifExportToggle() {
-    giftoggled = !giftoggled
-    if (giftoggled) {
-        $$("gifexport").setAttribute("style","font-family:\"Consolas\",monospace;color:black;background-color:white;border:none;outline:white solid 1px")
-        $$("gifexportdo").setAttribute("style",st)
-        $$("gif_frames").setAttribute("style",st+";width:80px")
-        $$("gif_fps").setAttribute("style",st+";width:80px")
-        $$("gif_quality").setAttribute("style",st+";width:80px")
+ENGINE.giftoggled = false
+ENGINE.constructinggif = false
+ENGINE.gifExportToggle = () => {
+    ENGINE.giftoggled = !ENGINE.giftoggled
+    if (ENGINE.giftoggled) {
+        ENGINE.$$("gifexport").setAttribute("style","font-family:\"Consolas\",monospace;color:black;background-color:white;border:none;outline:white solid 1px")
+        ENGINE.$$("gifexportdo").setAttribute("style",ENGINE.st)
+        ENGINE.$$("gif_frames").setAttribute("style",ENGINE.st+";width:80px")
+        ENGINE.$$("gif_fps").setAttribute("style",ENGINE.st+";width:80px")
+        ENGINE.$$("gif_quality").setAttribute("style",ENGINE.st+";width:80px")
     } else {
-        $$("gifexport").setAttribute("style",st)
-        $$("gifexportdo").setAttribute("style","display:none")
-        $$("gif_frames").setAttribute("style","display:none")
-        $$("gif_fps").setAttribute("style","display:none")
-        $$("gif_quality").setAttribute("style","display:none")
+        ENGINE.$$("gifexport").setAttribute("style",ENGINE.st)
+        ENGINE.$$("gifexportdo").setAttribute("style","display:none")
+        ENGINE.$$("gif_frames").setAttribute("style","display:none")
+        ENGINE.$$("gif_fps").setAttribute("style","display:none")
+        ENGINE.$$("gif_quality").setAttribute("style","display:none")
     }
 }
-function gifExportRun() {
-    if (constructinggif) {
-        gifExportStop(); return
+ENGINE.gifExportRun = () => {
+    if (ENGINE.constructinggif) {
+        ENGINE.gifExportStop(); return
     }
-    constructinggif = true
-    $$("gifexportdo").textContent = "stop exporting"
-    GIF = new GIFEncoder()
-    GIF.setSize(Number($$("width").value), Number($$("height").value))
-    GIF.setDelay(1e3 / Number($$("gif_fps").value))
-    GIF.setQuality(Number($$("gif_quality").value))
-    GIF.setRepeat(0)
-    autoRender(true)
-    GIF.start()
+    ENGINE.constructinggif = true
+    ENGINE.$$("gifexportdo").textContent = "stop exporting"
+    ENGINE.GIF = new GIFEncoder()
+    ENGINE.GIF.setSize(Number(ENGINE.$$("width").value), Number(ENGINE.$$("height").value))
+    ENGINE.GIF.setDelay(1e3 / Number(ENGINE.$$("gif_fps").value))
+    ENGINE.GIF.setQuality(Number(ENGINE.$$("gif_quality").value))
+    ENGINE.GIF.setRepeat(0)
+    ENGINE.autoRender(true)
+    ENGINE.GIF.start()
 }
-function gifExportStop() {
-    GIF.finish()
-    constructinggif = false; V = 1; autoRender(false)
-    vg = GIF
-    $$("gifexportdo").textContent = "export as gif"
-    setStatus("stopped rendering gif"); rcanvas()
+ENGINE.gifExportStop = () => {
+    ENGINE.GIF.finish()
+    ENGINE.constructinggif = false; V = 1; ENGINE.autoRender(false)
+    ENGINE.vg = ENGINE.GIF
+    ENGINE.$$("gifexportdo").textContent = "export as gif"
+    ENGINE.setStatus("stopped rendering gif"); ENGINE.rcanvas()
+}
+ENGINE.snap = () => {
+    new Audio("./snap.mp3").play()
+}
+ENGINE.clap = () => {
+    new Audio("./clap.mp3").play()
 }
 
 fo = {}
 fo.getPixel = (x,y,i) => {
     if (i == undefined) i = 0
-    if (imgs[i] == undefined && i != -1) return null
+    if (ENGINE.imgs[i] == undefined && i != -1) return null
     let fi = Math.floor
-    let imgr = i==-1?X:imgs[i]
-    let w = imgr.width
-	let h = imgr.height
+    let imgr = i==-1?X:ENGINE.imgs[i]
+    let w = ENGINE.imgr.width
+    let h = ENGINE.imgr.height
     let L = (fi(x)-w*fi(x/w))+(fi(y)-h*fi(y/h))*w
     return [imgr.data[L*4],imgr.data[L*4+1],imgr.data[L*4+2],imgr.data[L*4+3]]
 }
 fo.getDims = (i) => {
-    if (i == -1) return [Number($$("width").value),Number($$("height").value)]
-    if (imgs[i] == undefined && i != -1) return [-1,-1]
-    return [imgs[i].width,imgs[i].height]
+    if (i == -1) return [Number(ENGINE.$$("width").value),Number(ENGINE.$$("height").value)]
+    if (ENGINE.imgs[i] == undefined && i != -1) return [-1,-1]
+    return [ENGINE.imgs[i].width,ENGINE.imgs[i].height]
 }
 fo.r = (x,y) => (x*x+y*y)**0.5
 fo.a = (x,y) => Math.atan2(y,x)
@@ -744,15 +755,15 @@ fo.rgb2hsv = (r,g,b) => {
     return [(d==0?0:cM==r_?60*(fo.mod((g_-b_)/d,6)):cM==g_?60*((b_-r_)/d+2):cM==b_?60*((r_-g_)/d+4):0),(cM==0?0:d/cM),cM]
 }
 fo.text = (s,px,py,align,col,font,rot) => {
-    ff.fillStyle = col == undefined ? "ffffff" : col
-    ff.font = font == undefined ? "20px \"Consolas\", monospace" : font
-    ff.textBaseline = ["top","middle","alphabetic"][(align == undefined ? [0,0] : align)[1]]
-    ff.textAlign = ["left","center","right"][(align == undefined ? [0,0] : align)[0]]
-    if (rot == undefined) { ff.fillText(s,px,py) } else {
-        ff.translate(px,py)
-        ff.rotate(rot)
-        ff.fillText(s,0,0)
-        ff.setTransform(1,0,0,1,0,0)
+    ENGINE.ff.fillStyle = col == undefined ? "ffffff" : col
+    ENGINE.ff.font = font == undefined ? "20px \"Consolas\", monospace" : font
+    ENGINE.ff.textBaseline = ["top","middle","alphabetic"][(align == undefined ? [0,0] : align)[1]]
+    ENGINE.ff.textAlign = ["left","center","right"][(align == undefined ? [0,0] : align)[0]]
+    if (rot == undefined) { ENGINE.ff.fillText(s,px,py) } else {
+        ENGINE.ff.translate(px,py)
+        ENGINE.ff.rotate(fo.mod(rot,2*Math.PI))
+        ENGINE.ff.fillText(s,0,0)
+        ENGINE.ff.setTransform(1,0,0,1,0,0)
     }
 }
 fo.logged = ""
