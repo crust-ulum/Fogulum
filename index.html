@@ -20,7 +20,7 @@ ENGINE.$$ = (x) => document.getElementById(x)
 
 e = document.createElement("div")
 e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;font-size:30px")
-e.innerHTML = "Fogulum 1.5 <font color='#888' style='font-size:20px'>yeah!!!</font>"
+e.innerHTML = "Fogulum 1.5.0.0.0.0.0.0.0.0.0.0.(2 1/2)"
 
 document.body.appendChild(e)
 
@@ -409,7 +409,7 @@ ENGINE.render = () => {
         if (V > Number(ENGINE.$$("gif_frames").value)) {
             ENGINE.constructinggif = false; V = 1; ENGINE.autoRender(false)
             let dwln = prompt("gif name:","fogulum_gif")
-            if (dwln == null) { return } else { gifExportStop() }
+            if (dwln == null) { return } else { ENGINE.gifExportStop() }
             ENGINE.GIF.finish()
             ENGINE.vg = ENGINE.GIF
             ENGINE.GIF.download(dwln)
