@@ -21,7 +21,7 @@ ENGINE.$$ = (x) => document.getElementById(x)
 
 e = document.createElement("div")
 e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;font-size:30px")
-e.innerHTML = "Fogulum 1.5.0.0.0.0.0.0.0.0.0.0.(2 1/2)"
+e.innerHTML = "Fogulum 1.5.1 with 17 triangles and 24 3:2 rectangles"
 
 document.body.appendChild(e)
 
@@ -274,6 +274,13 @@ fo is a variable that has some functions.
 <font color="#804">fo.</font><font color="#f08">hsv2rgb(h,s,v)</font> - converts [H,S,V] into [R,G,B].
 <font color="#804">fo.</font><font color="#f08">rgb2hsv(r,g,b)</font> - converts [R,G,B] into [H,S,V].
 <font color="#804">fo.</font><font color="#f08">log(s)</font> - shows a log into the status. can also be changed by "fo.logged = s".
+
+<font color="#804">fo.draw</font> has functions to draw into the canvas. this only works for code that is NOT pixel-by-pixel.
+<font color="#804">fo.draw.</font><font color="#f08">circ(px,py,a,b,rot)</font> - draws a rotated ellipse centered at (px,py) with (a,b) as their radii.
+<font color="#804">fo.draw.</font><font color="#f08">rect(px,py,a,b)</font> - draws a rectangle with size (a,b) with top corner (px,py).
+<font color="#804">fo.draw.</font><font color="#f08">polygon(p,col,fillstyle)</font> - draws a polygon with an array of points (ex. [[0,0],[0,100],[100,0]]).
+once you call one of these shape functions above, you can follow up with <font color="#804">fo.draw.</font><font color="#f08">fill(col)</font> and/or <font color="#804">fo.draw.</font><font color="#f08">outline(col,width)</font> to fill and/or outline the shape, respectively.
+<font color="#804">fo.draw.</font><font color="#f08">line(px,py,qx,qy,col,width)</font> - draws a colored line from (px,py) to (qx,qy).
 
 <font color="#804">fo.</font><font color="#f08">text(s,px,py,align,col,font,rot)</font>
 puts text into the canvas. parameters =>
@@ -756,7 +763,7 @@ fo.rgb2hsv = (r,g,b) => {
     return [(d==0?0:cM==r_?60*(fo.mod((g_-b_)/d,6)):cM==g_?60*((b_-r_)/d+2):cM==b_?60*((r_-g_)/d+4):0),(cM==0?0:d/cM),cM]
 }
 fo.text = (s,px,py,align,col,font,rot) => {
-    ENGINE.ff.fillStyle = col == undefined ? "ffffff" : col
+    ENGINE.ff.fillStyle = col == undefined ? "#ffffff" : col
     ENGINE.ff.font = font == undefined ? "20px \"Consolas\", monospace" : font
     ENGINE.ff.textBaseline = ["top","middle","alphabetic"][(align == undefined ? [0,0] : align)[1]]
     ENGINE.ff.textAlign = ["left","center","right"][(align == undefined ? [0,0] : align)[0]]
@@ -770,6 +777,40 @@ fo.text = (s,px,py,align,col,font,rot) => {
 fo.logged = ""
 fo.log = (s) => {
     fo.logged = s
+}
+fo.draw = {}
+fo.draw.circ = (px,py,a,b,rot) => {
+    ENGINE.ff.ellipse(px,py,a,b,fo.mod(rot==undefined?0:rot,2*Math.PI),0,Math.PI*2,true)
+}
+fo.draw.rect = (px,py,a,b) => {
+    ENGINE.ff.rect(px,py,a,b)
+}
+fo.draw.fill = (col) => {
+    ENGINE.ff.fillStyle = col == undefined ? "#ffffff" : col
+    ENGINE.ff.fill()
+}
+fo.draw.outline = (col,width) => {
+    ENGINE.ff.strokeStyle = col == undefined ? "#ffffff" : col
+    ENGINE.ff.lineWidth = width == undefined ? 1 : width
+    ENGINE.ff.stroke()
+}
+fo.draw.line = (px,py,qx,qy,col,width) => {
+    ENGINE.ff.strokeStyle = col == undefined ? "#ffffff" : col
+    ENGINE.ff.beginPath()
+    ENGINE.ff.moveTo(px,py)
+    ENGINE.ff.lineTo(qx,qy)
+    if (width != undefined) ENGINE.ff.lineWidth = width
+    ENGINE.ff.stroke()
+}
+fo.draw.polygon = (p,col,width) => {
+    if (p.length == 0 || p.length == 1) return
+    if (p.length == 2) {fo.draw.line(p[0][0],p[0][1],p[1][0],p[1][1],col); return}
+    ENGINE.ff.beginPath()
+    ENGINE.ff.moveTo(p[0][0],p[0][1])
+    for (let i = 1; i < p.length; i++) {
+        ENGINE.ff.lineTo(p[i][0],p[i][1])
+    }
+    ENGINE.ff.lineTo(p[0][0],p[0][1])
 }
 
 
