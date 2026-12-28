@@ -21,7 +21,7 @@ ENGINE.$$ = (x) => document.getElementById(x)
 
 e = document.createElement("div")
 e.setAttribute("style","font-family:\"Consolas\",monospace;color:white;font-size:30px")
-e.innerHTML = "Fogulum 1.5.1 with 17 triangles and 24 3:2 rectangles"
+e.innerHTML = "Fogulum 1.5.2 with interactivity"
 
 document.body.appendChild(e)
 
@@ -270,12 +270,13 @@ fo is a variable that has some functions.
 <font color="#804">fo.</font><font color="#f08">r(x,y)</font> - sqrt(x*x+y*y).
 <font color="#804">fo.</font><font color="#f08">a(x,y)</font> - Math.atan2(y,x).
 <font color="#804">fo.</font><font color="#f08">e(r,a)</font> - [Math.cos(a)*r,Math.sin(a)*r].
-<font color="#804">fo.</font><font color="#f08">mod(x,y)</font> - the remainder of x/y. (always positive)
+<font color="#804">fo.</font><font color="#f08">mod(x,y)</font> - the remainder of x/y. (always positive, unlike x%y)
 <font color="#804">fo.</font><font color="#f08">hsv2rgb(h,s,v)</font> - converts [H,S,V] into [R,G,B].
 <font color="#804">fo.</font><font color="#f08">rgb2hsv(r,g,b)</font> - converts [R,G,B] into [H,S,V].
 <font color="#804">fo.</font><font color="#f08">log(s)</font> - shows a log into the status. can also be changed by "fo.logged = s".
+[NEW in 1.5.2]! when the user clicks on the canvas, <font color="#804">fo.</font><font color="#f08">click(x,y)</font> is called, where x and y are the coordinates of the pixel of where the user clicked.
 
-<font color="#804">fo.draw</font> has functions to draw into the canvas. this only works for code that is NOT pixel-by-pixel.
+<font color="#f08">fo.draw</font> has functions to draw into the canvas. this only works for code that is NOT pixel-by-pixel.
 <font color="#804">fo.draw.</font><font color="#f08">circ(px,py,a,b,rot)</font> - draws a rotated ellipse centered at (px,py) with (a,b) as their radii.
 <font color="#804">fo.draw.</font><font color="#f08">rect(px,py,a,b)</font> - draws a rectangle with size (a,b) with top corner (px,py).
 <font color="#804">fo.draw.</font><font color="#f08">polygon(p,col,fillstyle)</font> - draws a polygon with an array of points (ex. [[0,0],[0,100],[100,0]]).
@@ -727,6 +728,9 @@ ENGINE.snap = () => {
 ENGINE.clap = () => {
     new Audio("./clap.mp3").play()
 }
+ENGINE.f.addEventListener("click", (E)=>{
+	fo.click(E.offsetX, E.offsetY)
+})
 
 fo = {}
 fo.getPixel = (x,y,i) => {
@@ -812,6 +816,7 @@ fo.draw.polygon = (p,col,width) => {
     }
     ENGINE.ff.lineTo(p[0][0],p[0][1])
 }
+fo.click = () => {}
 
 
 
